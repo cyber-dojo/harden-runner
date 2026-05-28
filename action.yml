@@ -1,0 +1,16 @@
+name: Harden the workflow runner 
+description: 'Wrapper for step-security/harden-runner'
+
+inputs:
+  egress-policy:
+    description: The egress policy
+    required: false
+    default: audit
+
+runs:
+  using: "composite"
+  steps:
+    - name: Harden the runner
+      uses: step-security/harden-runner@v2
+      with:
+        egress-policy: ${{ inputs.egress-policy }}
